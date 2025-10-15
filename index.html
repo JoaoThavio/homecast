@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SpotiFácil (Edu)</title>
+  <link rel="stylesheet" href="/static/style/estilo.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <header>
+    <div class="fundo-menu">
+      <div class="menu-hamburguer" id="botao-menu">
+        <span class="linha"></span>
+        <span class="linha"></span>
+        <span class="linha"></span>
+      </div>
+    </div>
+    <h1 class="titulo-pagina">Homecast</h1>
+  </header>
+
+  <nav class="menu-lateral" id="menu">
+    <ul>
+      <li>
+        <a href="buscar.html">
+          <i class="fas fa-search"></i>
+          <span class="texto-link">Buscar</span>
+        </a>
+      </li>
+      <li>
+        <a href="config.html">
+          <i class="fas fa-gear"></i>
+          <span class="texto-link">Configurações</span>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <i class="fas fa-heart"></i>
+          <span class="texto-link">Favoritos</span>
+        </a>
+      </li>
+      <li>
+        <a href="historico.html">
+          <i class="fas fa-clock"></i>
+          <span class="texto-link">Histórico</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="conteudo-principal">
+    <div class="player-visual">
+      <div class="musica-destaque">
+        <img id="nowPlayingImage" src="" alt="Capa" class="capa-destaque">
+        <div class="info-destaque">
+          <h2 id="nowPlayingText" class="titulo-destaque">Nada tocando</h2>
+          <p id="nowPlayingArtist" class="artista-destaque">Selecione uma música</p>
+        </div>
+      </div>
+
+      <div class="player-audio">
+        <audio id="audio" controls preload="none"></audio>
+      </div>
+    </div>
+  </main>
+
+  <!-- Lateral Direita -->
+  <aside class="parte-direita">
+    <div class="cabecalho-lateral">
+      <h1>EM ALTA</h1>
+    </div>
+
+    <ul class="artistas" id="lista-artistas">
+      <!-- Artistas serão carregados aqui -->
+    </ul>
+
+    <div class="reproduzidas">
+      <h2>Mais Reproduzidas</h2>
+      <ul id="lista-musicas" class="lista-musicas">
+        <!-- Músicas serão carregadas aqui -->
+      </ul>
+    </div>
+  </aside>
+
+  <script>
+    const botao = document.getElementById("botao-menu");
+    const menu = document.getElementById("menu");
+    const overlay = document.getElementById("overlay");
+
+    botao.addEventListener("click", () => {
+      botao.classList.toggle("ativo");
+      menu.classList.toggle("ativo");
+      overlay.classList.toggle("ativo");
+    });
+
+    overlay.addEventListener("click", () => {
+      botao.classList.remove("ativo");
+      menu.classList.remove("ativo");
+      overlay.classList.remove("ativo");
+    });
+  </script>
+
+  <script src="/static/script/app.js"></script>
+</body>
+
+</html>

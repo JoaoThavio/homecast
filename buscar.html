@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Músicas</title>
+    <link rel="stylesheet" href="/static/style/buscar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+   <script>
+        (function() {
+            // 1. Olha na memória da sessão se um tema foi salvo
+            const temaSalvo = sessionStorage.getItem('tema');
+            
+            // 2. Se o tema salvo for 'light', aplica o atributo na página
+            if (temaSalvo === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+</head>
+
+<body>
+    <div class="overlay" id="overlay"></div>
+
+    <header>
+        <div class="fundo-menu">
+            <div class="menu-hamburguer" id="botao-menu">
+                <span class="linha"></span>
+                <span class="linha"></span>
+                <span class="linha"></span>
+            </div>
+        </div>
+        <h1 class="titulo-pagina">Buscar Músicas</h1>
+    </header>
+
+    <nav class="menu-lateral" id="menu">
+        <ul>
+            <li>
+                <a href="index.html">
+                    <i class="fas fa-house"></i>
+                    <span class="texto-link">Início</span>
+                </a>
+            </li>
+            <li>
+                <a href="config.html">
+                    <i class="fas fa-gear"></i>
+                    <span class="texto-link">Configurações</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class="fas fa-heart"></i>
+                    <span class="texto-link">Favoritos</span>
+                </a>
+            </li>
+            <li>
+                <a href="historico.html">
+                    <i class="fas fa-clock"></i>
+                    <span class="texto-link">Histórico</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="conteudo-principal">
+        <section class="buscar">
+            <div class="input-buscar">
+                <i class="fas fa-search icone-busca"></i>
+                <input type="search" id="searchInput" placeholder="Buscar por música ou artista...">
+            </div>
+
+            <div class="carregando" id="carregando">
+                <i class="fas fa-spinner fa-spin"></i> Carregando...
+            </div>
+
+            <div class="reproduzidas">
+                <h2 class="titulo-resultados">Resultados da busca</h2>
+                <ul id="lista-resultados">
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <div class="player-container">
+        <div class="player">
+            <div id="nowPlaying" class="now-playing-container">
+                <img id="nowPlayingImage" src="" alt="Capa" class="now-playing-image">
+                <div class="now-playing-info">
+                    <div id="nowPlayingText" class="now-playing-text">Nada tocando</div>
+                    <div id="nowPlayingArtist" class="now-playing-artist"></div>
+                </div>
+            </div>
+            <div class="controles-audio">
+                <audio id="audio" controls preload="metadata"></audio>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const botao = document.getElementById("botao-menu");
+        const menu = document.getElementById("menu");
+        const overlay = document.getElementById("overlay");
+
+        botao.addEventListener("click", () => {
+            botao.classList.toggle("ativo");
+            menu.classList.toggle("ativo");
+            overlay.classList.toggle("ativo");
+            document.body.style.overflow = menu.classList.contains("ativo") ? "hidden" : "";
+        });
+
+        overlay.addEventListener("click", () => {
+            botao.classList.remove("ativo");
+            menu.classList.remove("ativo");
+            overlay.classList.remove("ativo");
+            document.body.style.overflow = "";
+        });
+    </script>
+    <script src="/static/script/buscar.js" defer></script>
+</body>
+
+</html>

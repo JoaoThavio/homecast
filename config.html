@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">  
+    <title>Configurações - SpotiFácil</title>
+    <link rel="stylesheet" href="/static/style/config.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="config-container">
+        <h1>Configurações do Servidor</h1>
+        <p>Digite o endereço do servidor e clique em Salvar. A mudança valerá até você fechar o navegador.</p>
+
+        <div class="server-input">
+            <label for="serverUrl">URL do Servidor:</label>
+            <input id="serverUrl" type="url" placeholder="http://127.0.0.1:5000">
+            <button id="saveBtn">Salvar</button>
+        </div>
+
+        <div id="status-config"></div>
+        
+        <a href="index.html" class="link-voltar">
+            <i class="fas fa-arrow-left"></i>
+            Voltar para o Player
+        </a>
+    </div>
+    <script src="/static/script/config.js" defer></script>
+</body>
+
+</html>
